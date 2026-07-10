@@ -194,7 +194,7 @@ ls -la /dev/uinput
 
 ```bash
 # ── Clone the repository ───────────────────────────────────────────────────
-git clone https://github.com/yourusername/connectx.git
+git clone https://github.com/abhi6019-dev/connectx.git
 cd connectx/virtual_gamepad/server
 
 # ── Create an isolated virtual environment (recommended) ───────────────────
