@@ -174,8 +174,44 @@ Offset  Size   Type      Field        Description
 ### Step 1 — Run setup.sh (One-time, Linux PC)
 
 ```bash
+<<<<<<< HEAD
 git clone https://github.com/yourusername/connectx.git
 cd connectx/virtual_gamepad
+=======
+# ── 1. Add your user to the 'input' group ──────────────────────────────────
+sudo usermod -aG input $USER
+
+# ── 2. Write the udev rule ─────────────────────────────────────────────────
+echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' \
+  | sudo tee /etc/udev/rules.d/99-connectx.rules
+
+# ── 3. Reload the udev rule-set without rebooting ──────────────────────────
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+
+# ── 4. Log out and back in (or reboot) so the group change takes effect ────
+#    You MUST do this — group membership is evaluated at login time.
+```
+
+### Verify the setup
+
+```bash
+# Your username should appear after 'input'
+groups $USER
+
+# Should read: crw-rw---- 1 root input ... /dev/uinput
+ls -la /dev/uinput
+```
+
+---
+
+## 🚀 Step 2 — Install & Run the Python Server
+
+```bash
+# ── Clone the repository ───────────────────────────────────────────────────
+git clone https://github.com/abhi6019-dev/connectx.git
+cd connectx/virtual_gamepad/server
+>>>>>>> f5fd5090d1710eadd9cde38e6ac2e7984002d94c
 
 chmod +x setup.sh
 ./setup.sh
