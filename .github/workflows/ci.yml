@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  # ──────────────────────────────────────────────────────────────────────────
+  # Python — Lint with flake8 + format check with black
+  # ──────────────────────────────────────────────────────────────────────────
+  python-lint:
+    name: Python Lint
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install lint tools
+        run: pip install flake8 black
+
+      - name: black — format check
+        run: |
+          black --check --diff \
+            virtual_gamepad/server/connectx/ \
+            virtual_gamepad/server/main.py
+
+      - name: flake8 — style check
+        run: |
+          flake8 \
+            --max-line-length=100 \
+            --extend-ignore=E203,W503 \
+            virtual_gamepad/server/connectx/ \
+            virtual_gamepad/server/main.py
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # Flutter — Analyse + test
+  # ──────────────────────────────────────────────────────────────────────────
+  flutter-analyze:
+    name: Flutter Analyze
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.22.x"
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        working-directory: virtual_gamepad/client
+        run: flutter pub get
+
+      - name: Flutter analyze
+        working-directory: virtual_gamepad/client
+        run: flutter analyze --fatal-infos
+
+      - name: Flutter test
+        working-directory: virtual_gamepad/client
+        run: flutter test

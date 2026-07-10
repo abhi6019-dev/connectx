@@ -1,0 +1,53 @@
+[Unit]
+Description=ConnectX Virtual Gamepad Server
+Documentation=https://github.com/yourusername/connectx
+After=network.target
+Wants=network.target
+
+[Service]
+# ── Change these two paths to match your installation ──────────────────────
+# Path to the virtual_gamepad/server directory
+WorkingDirectory=/opt/connectx/server
+
+# Python interpreter inside the virtual environment created by setup.sh
+ExecStart=/opt/connectx/server/venv/bin/python3 main.py
+
+# ── Process management ─────────────────────────────────────────────────────
+Type=simple
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=connectx
+
+# ── Security hardening ─────────────────────────────────────────────────────
+# Run as the user who owns /dev/uinput (added to 'input' group by setup.sh)
+# Replace 'youruser' with the actual Linux username
+User=%i
+Group=input
+SupplementaryGroups=input
+
+# Prevent writing outside of the working directory
+ReadWritePaths=/dev/uinput
+
+[Install]
+WantedBy=multi-user.target
+
+# ══════════════════════════════════════════════════════════════════════════
+# INSTALLATION INSTRUCTIONS
+# ══════════════════════════════════════════════════════════════════════════
+#
+# 1. Copy this file and replace YOUR_USERNAME:
+#    sudo cp minecraft-gamepad.service /etc/systemd/system/connectx@.service
+#
+# 2. Enable and start (replace 'youruser' with your Linux username):
+#    sudo systemctl daemon-reload
+#    sudo systemctl enable --now connectx@youruser.service
+#
+# 3. Check status:
+#    sudo systemctl status connectx@youruser.service
+#    journalctl -u connectx@youruser.service -f
+#
+# 4. Stop / disable:
+#    sudo systemctl stop connectx@youruser.service
+#    sudo systemctl disable connectx@youruser.service

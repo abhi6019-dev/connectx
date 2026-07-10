@@ -4,12 +4,17 @@
         "port": 8080,
         "buffer_size": 64
     },
+
     "device": {
-        "name": "ConnectX-Virtual-Gamepad",
+        "name": "ConnectX-Xbox-Gamepad",
+        "mode": "gamepad",
+        "joystick_deadzone": 0.10,
         "mouse_sensitivity": 2.0,
-        "joystick_deadzone": 0.25
+        "comment_mode": "Use 'gamepad' (default, all PC games via SDL2/Steam) or 'keyboard' (Minecraft Java Edition legacy mode)"
     },
+
     "bindings": {
+        "comment": "Only used in 'keyboard' mode. All values must be valid evdev constant names.",
         "joystick": {
             "up":    "KEY_W",
             "down":  "KEY_S",

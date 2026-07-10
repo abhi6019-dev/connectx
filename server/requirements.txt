@@ -1,4 +1,5 @@
 # ConnectX Virtual Gamepad — Python Server Dependencies
 # Install with: pip install -r requirements.txt
 
+# Kernel-level virtual input device (uinput bindings)
 evdev>=1.6.0

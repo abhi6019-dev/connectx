@@ -135,13 +135,13 @@ class _JoystickState extends State<Joystick>
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      primaryColor.withOpacity(_active ? 0.95 : 0.75),
-                      primaryColor.withOpacity(_active ? 0.6 : 0.4),
+                      primaryColor.withValues(alpha: _active ? 0.95 : 0.75),
+                      primaryColor.withValues(alpha: _active ? 0.6 : 0.4),
                     ],
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: primaryColor.withOpacity(_active ? 0.5 : 0.2),
+                      color: primaryColor.withValues(alpha: _active ? 0.5 : 0.2),
                       blurRadius: _active ? 18 : 8,
                       spreadRadius: _active ? 3 : 1,
                     ),
@@ -176,21 +176,21 @@ class _JoystickBasePainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.0
       ..color = isActive
-          ? activeColor.withOpacity(0.5)
-          : Colors.white.withOpacity(0.15);
+          ? activeColor.withValues(alpha: 0.5)
+          : Colors.white.withValues(alpha: 0.15);
     canvas.drawCircle(centre, radius - 1, ringPaint);
 
     // Subtle fill
     final fillPaint = Paint()
       ..style = PaintingStyle.fill
-      ..color = Colors.white.withOpacity(isActive ? 0.06 : 0.03);
+      ..color = Colors.white.withValues(alpha: isActive ? 0.06 : 0.03);
     canvas.drawCircle(centre, radius - 2, fillPaint);
 
     // Cross-hair guides
     final guidePaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 0.5
-      ..color = Colors.white.withOpacity(0.06);
+      ..color = Colors.white.withValues(alpha: 0.06);
 
     canvas.drawLine(
       Offset(centre.dx, centre.dy - radius * 0.4),

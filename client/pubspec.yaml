@@ -1,9 +1,10 @@
 name: virtual_gamepad
 description: >
-  ConnectX — A zero-latency virtual gamepad that turns your smartphone
-  into a Linux PC game controller over Wi-Fi.
+  ConnectX v2 — A zero-latency virtual Xbox gamepad that turns your Android
+  smartphone into a Linux PC game controller over Wi-Fi. Compatible with all
+  PC games via native Linux evdev gamepad input.
 publish_to: 'none'
-version: 1.0.0+1
+version: 2.0.0+1
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -11,6 +12,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_riverpod: ^2.5.1
+  google_fonts: ^6.2.1
 
 dev_dependencies:
   flutter_test:
