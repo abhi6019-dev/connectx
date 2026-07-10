@@ -165,6 +165,7 @@ Offset  Size   Type      Field        Description
 |---|---|
 | OS | Android 7.0 (API 24) or newer |
 | Flutter SDK | 3.0+ (for building from source) |
+| Java JDK | Java 17+ (e.g. `openjdk-17-jdk`) for building the APK |
 | Network | Same Wi-Fi LAN as the Linux PC |
 
 ---
@@ -173,43 +174,7 @@ Offset  Size   Type      Field        Description
 
 ### Step 1 — Download & Setup (One-time, Linux PC)
 
-<<<<<<< HEAD
 Clone the repository and run the automated setup script. This will install dependencies, create a Python virtual environment, and configure UInput permissions.
-=======
-```bash
-<<<<<<< HEAD
-git clone https://github.com/abhi6019-dev/connectx.git
-cd connectx/virtual_gamepad
-=======
-# ── 1. Add your user to the 'input' group ──────────────────────────────────
-sudo usermod -aG input $USER
-
-# ── 2. Write the udev rule ─────────────────────────────────────────────────
-echo 'KERNEL=="uinput", MODE="0660", GROUP="input", OPTIONS+="static_node=uinput"' \
-  | sudo tee /etc/udev/rules.d/99-connectx.rules
-
-# ── 3. Reload the udev rule-set without rebooting ──────────────────────────
-sudo udevadm control --reload-rules
-sudo udevadm trigger
-
-# ── 4. Log out and back in (or reboot) so the group change takes effect ────
-#    You MUST do this — group membership is evaluated at login time.
-```
-
-### Verify the setup
-
-```bash
-# Your username should appear after 'input'
-groups $USER
-
-# Should read: crw-rw---- 1 root input ... /dev/uinput
-ls -la /dev/uinput
-```
-
----
-
-## 🚀 Step 2 — Install & Run the Python Server
->>>>>>> d6affa024f4c566dc23cb7b0846ea5d171f1fd1c
 
 ```bash
 # ── Clone the repository ───────────────────────────────────────────────────
@@ -260,6 +225,15 @@ ip -4 addr show | grep inet
 ```
 
 ### Step 3 — Install the Flutter App (Android)
+
+Building the Android APK requires Java (JDK) to be installed on your Linux PC. If you don't have it, install it first:
+
+```bash
+# Install Java Development Kit (JDK) 17
+sudo apt update && sudo apt install -y openjdk-17-jdk
+```
+
+Then build and install the app:
 
 ```bash
 cd virtual_gamepad/client
