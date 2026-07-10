@@ -175,7 +175,7 @@ Offset  Size   Type      Field        Description
 
 ```bash
 <<<<<<< HEAD
-git clone https://github.com/yourusername/connectx.git
+git clone https://github.com/abhi6019-dev/connectx.git
 cd connectx/virtual_gamepad
 =======
 # ── 1. Add your user to the 'input' group ──────────────────────────────────
