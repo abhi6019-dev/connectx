@@ -139,7 +139,7 @@ echo -e "${BOLD}── Verification ──────────────�
 echo -n "  groups      : "; groups "${USER}"
 echo -n "  /dev/uinput : "; ls -la /dev/uinput 2>/dev/null || echo "(not yet visible — reboot may be needed)"
 echo -n "  python3     : "; "${VENV_DIR}/bin/python3" --version
-echo -n "  evdev       : "; "${VENV_DIR}/bin/python3" -c "import evdev; print(evdev.__version__)"
+echo -n "  evdev       : "; "${VENV_DIR}/bin/python3" -c "import importlib.metadata; print(importlib.metadata.version('evdev'))"
 
 # =============================================================================
 # Next steps
