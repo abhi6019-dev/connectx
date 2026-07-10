@@ -495,6 +495,19 @@ flutter channel stable
 flutter upgrade
 ```
 
+### `flutter build apk` fails with Android SDK License not accepted
+If you installed the Android SDK via Ubuntu's `apt` package manager, it may be missing the `sdkmanager` tool. You can manually accept the licenses by creating the license file:
+```bash
+sudo mkdir -p /usr/lib/android-sdk/licenses
+echo -e "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n84831b9409646a918e30573bab4c9c91346d8abd\nd56f5187479451eabf01fb78af6dfcb131a6481e" | sudo tee /usr/lib/android-sdk/licenses/android-sdk-license
+```
+
+### `flutter build apk` fails with "SDK directory is not writable"
+When using the `apt` installed Android SDK, the `/usr/lib/android-sdk` directory is owned by `root`. Gradle needs write access to download components (like the NDK or build-tools). You can fix this by taking ownership of the directory:
+```bash
+sudo chown -R $USER:$USER /usr/lib/android-sdk
+```
+
 ---
 
 ## 📁 Project Structure
