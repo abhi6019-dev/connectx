@@ -1,0 +1,27 @@
+{
+    "server": {
+        "host": "0.0.0.0",
+        "port": 8080,
+        "buffer_size": 64
+    },
+    "device": {
+        "name": "ConnectX-Virtual-Gamepad",
+        "mouse_sensitivity": 2.0,
+        "joystick_deadzone": 0.25
+    },
+    "bindings": {
+        "joystick": {
+            "up":    "KEY_W",
+            "down":  "KEY_S",
+            "left":  "KEY_A",
+            "right": "KEY_D"
+        },
+        "button_order": ["A", "B", "X", "Y"],
+        "buttons": {
+            "A": "KEY_SPACE",
+            "B": "KEY_LEFTSHIFT",
+            "X": "KEY_E",
+            "Y": "BTN_LEFT"
+        }
+    }
+}
