@@ -122,11 +122,25 @@ class VirtualGamepad:
             ),
             (
                 ecodes.ABS_Z,
-                AbsInfo(value=0, min=0, max=_TRIGGER_MAX, fuzz=0, flat=0, resolution=0),
+                AbsInfo(
+                    value=0,
+                    min=0,
+                    max=_TRIGGER_MAX,
+                    fuzz=0,
+                    flat=0,
+                    resolution=0,
+                ),
             ),
             (
                 ecodes.ABS_RZ,
-                AbsInfo(value=0, min=0, max=_TRIGGER_MAX, fuzz=0, flat=0, resolution=0),
+                AbsInfo(
+                    value=0,
+                    min=0,
+                    max=_TRIGGER_MAX,
+                    fuzz=0,
+                    flat=0,
+                    resolution=0,
+                ),
             ),
             (
                 ecodes.ABS_HAT0X,
@@ -187,7 +201,9 @@ class VirtualGamepad:
         self._last_hat_y: int = 0
 
         # Per-button state (0=released, 1=pressed)
-        self._btn_state: dict[int, int] = {code: 0 for code in btn_capabilities}
+        self._btn_state: dict[int, int] = {
+            code: 0 for code in btn_capabilities
+        }
 
         log.info("Gamepad device '%s' created (Xbox 360 profile)", device_name)
 
@@ -439,7 +455,9 @@ class VirtualKeyboard:
         }
 
         # Ordered [A, B, X, Y] button codes
-        btn_names: list[str] = bindings.get("button_order", ["A", "B", "X", "Y"])
+        btn_names: list[str] = bindings.get(
+            "button_order", ["A", "B", "X", "Y"]
+        )
         self.button_codes: list[int] = [
             resolve_ecode(bindings["buttons"][label]) for label in btn_names
         ]

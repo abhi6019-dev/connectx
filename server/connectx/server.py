@@ -51,7 +51,9 @@ class GamepadServer:
     def __init__(self, cfg: dict) -> None:
         self._cfg = cfg
         self._srv_cfg = cfg["server"]
-        self._device: Union[VirtualGamepad, VirtualKeyboard] = create_device(cfg)
+        self._device: Union[VirtualGamepad, VirtualKeyboard] = create_device(
+            cfg
+        )
         self._last_seq: int = -1
         self._shutdown = asyncio.Event()
         self._packets_recv: int = 0

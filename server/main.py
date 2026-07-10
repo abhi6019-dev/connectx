@@ -33,7 +33,9 @@ from connectx.server import GamepadServer  # noqa: E402
 def main() -> None:
     """Load configuration and launch the ConnectX gamepad server."""
     config_path = (
-        sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).parent / "config.json")
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else str(Path(__file__).parent / "config.json")
     )
 
     cfg = load_config(config_path)

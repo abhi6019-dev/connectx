@@ -116,7 +116,8 @@ def _apply_env_overrides(cfg: dict) -> None:
     if v := os.environ.get("CX_MODE"):
         if v not in ("gamepad", "keyboard"):
             log.warning(
-                "CX_MODE must be 'gamepad' or 'keyboard'; got '%s', ignored.", v
+                "CX_MODE must be 'gamepad' or 'keyboard'; got '%s', ignored.",
+                v,
             )
         else:
             dev["mode"] = v
@@ -125,7 +126,9 @@ def _apply_env_overrides(cfg: dict) -> None:
         try:
             dev["mouse_sensitivity"] = float(v)
         except ValueError:
-            log.warning("CX_SENSITIVITY is not a valid float ('%s'), ignored.", v)
+            log.warning(
+                "CX_SENSITIVITY is not a valid float ('%s'), ignored.", v
+            )
 
     if v := os.environ.get("CX_DEADZONE"):
         try:
