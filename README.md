@@ -226,7 +226,9 @@ ip -4 addr show | grep inet
 
 ### Step 3 — Install the Flutter App (Android)
 
-Building the Android APK requires Java (JDK) to be installed on your Linux PC. If you don't have it, install it first:
+To avoid building the app yourself from the source code and wasting time, you can install the pre-built APK located in the `/apk` folder of this repository. Simply transfer the APK to your Android phone and install it.
+
+Alternatively, if you prefer to build it from source, building the Android APK requires Java (JDK) to be installed on your Linux PC. If you don't have it, install it first:
 
 ```bash
 # Install Java Development Kit (JDK) 17
@@ -587,7 +589,7 @@ Please follow:
 
 ## 📄 License
 
-MIT License — Copyright (c) 2026 ConnectX Contributors
+MIT License — Copyright (c) 2026 abhi (abhi6019-dev) and ConnectX Contributors
 
 See [LICENSE](LICENSE) for full text.
 
